@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爸爸，生日快乐</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 页面1: 蛋糕互动 -->
+    <section id="cake-section" class="section active">
+        <div class="cake-container">
+            <p class="greeting-text">施清华 你好，请查收</p>
+            <p class="date-text">0212 生日快乐</p>
+            <p class="top-text">致世界上最好的爸爸</p>
+            <h1 class="main-text">爸爸，许个愿吧。</h1>
+            
+            <div class="cake-wrapper">
+                <!-- 蛋糕主体 -->
+                <div class="cake">
+                    <!-- 第三层 -->
+                    <div class="cake-layer layer-3">
+                        <div class="candles">
+                            <div class="candle" data-candle="1">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" data-candle="2">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" data-candle="3">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 第二层 -->
+                    <div class="cake-layer layer-2">
+                        <div class="candles">
+                            <div class="candle" data-candle="4">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" data-candle="5">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" data-candle="6">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 第一层 -->
+                    <div class="cake-layer layer-1">
+                        <div class="candles">
+                            <div class="candle" data-candle="7">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                            <div class="candle" data-candle="8">
+                                <div class="flame"></div>
+                                <div class="smoke"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="blow-btn" class="blow-button">
+                吹蜡烛 🕯️
+            </button>
+        </div>
+    </section>
+
+    <!-- 页面2: 祝福文字 -->
+    <section id="blessing-section" class="section">
+        <div class="blessing-container">
+            <h2 class="blessing-title" id="blessing-title"></h2>
+            <p class="blessing-text" id="blessing-text"></p>
+        </div>
+    </section>
+
+    <!-- 页面3: 回忆相册 -->
+    <section id="memories-section" class="section">
+        <div class="memories-container">
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">小时候我不懂，现在才知道，你一直站在我身后。</p>
+            </div>
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">你的沉默，是我最安心的依靠。</p>
+            </div>
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">谢谢你，用最平凡的方式，给了我最不平凡的爱。</p>
+            </div>
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">时间会走，但你的背影，永远是我心中的灯塔。</p>
+            </div>
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">那些你默默承担的日子，我都记得。</p>
+            </div>
+            <div class="memory-item">
+                <div class="memory-photo">
+                    <div class="photo-placeholder">📷</div>
+                </div>
+                <p class="memory-text">爸爸，你是我心中最温柔的英雄。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页面4: 给爸爸的一封信 -->
+    <section id="letter-section" class="section">
+        <div class="letter-container">
+            <h2 class="letter-title">给爸爸的一封信</h2>
+            <div class="letter-content">
+                <p>亲爱的爸爸，</p>
+                <p>今天想对你说一些，以前没说出口的话。</p>
+                <p>谢谢你，在我看不见的地方，默默承担了那么多。那些你独自面对的困难，那些你从未抱怨的辛苦，我现在才慢慢懂得。</p>
+                <p>以前的我，可能不够理解你。但现在我想说，你的每一个决定，每一次沉默，我都感受到了背后的爱。</p>
+                <p>现在的我想对你说：</p>
+                <p>希望时间能慢一点，让我有更多机会陪伴你。希望你能多为自己想想，不要总是把我们放在第一位。</p>
+                <p>爸爸，生日快乐。愿你接下来的每一天，都慢一点，暖一点，充满笑容。</p>
+                <p class="letter-signature">爱你的孩子</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页面5: 结尾祝福 -->
+    <section id="ending-section" class="section">
+        <div class="ending-container">
+            <p class="ending-text">愿接下来的每一天，都慢一点，暖一点，充满笑容。</p>
+            <p class="ending-text-main">爸爸，生日快乐。</p>
+            <p class="ending-footer">用爱制作 ❤️</p>
+        </div>
+    </section>
+
+    <!-- 背景音乐控制 -->
+    <div class="music-control">
+        <button id="music-toggle" class="music-btn">🔇</button>
+    </div>
+
+    <audio id="bg-music" loop autoplay>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

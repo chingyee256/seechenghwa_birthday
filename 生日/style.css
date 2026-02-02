@@ -1,0 +1,609 @@
+/* ===== 基础样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 颜色定义 */
+    --cream-white: #faf8f3;
+    --warm-beige: #f5f1e8;
+    --warm-yellow: #f4d03f;
+    --gold: #d4af37;
+    --deep-blue: #2c3e50;
+    --deep-brown: #3e2723;
+    --candle-flame: #ff9500;
+    --candle-body: #fff8dc;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--warm-beige);
+    color: var(--deep-brown);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ===== 页面容器 ===== */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+    position: relative;
+    width: 100%;
+}
+
+.section.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== 页面1: 蛋糕互动 ===== */
+#cake-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: var(--cream-white);
+}
+
+.cake-container {
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+.greeting-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--warm-yellow);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInDown 1s ease 0.5s forwards;
+}
+
+.date-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--warm-yellow);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeInDown 1s ease 0.8s forwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.main-text {
+    font-family: 'Caveat', cursive;
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+    color: var(--warm-yellow);
+}
+
+/* 蛋糕样式 */
+.cake-wrapper {
+    margin: 3rem 0;
+    perspective: 1000px;
+}
+
+.cake {
+    position: relative;
+    display: inline-block;
+    transform-style: preserve-3d;
+}
+
+.cake-layer {
+    background: var(--cream-white);
+    border-radius: 50% 50% 0 0;
+    position: relative;
+    box-shadow: 0 10px 30px var(--shadow), inset 0 -5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.layer-1 {
+    width: 280px;
+    height: 100px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #fffef9 0%, #f5f1e8 100%);
+}
+
+.layer-2 {
+    width: 220px;
+    height: 80px;
+    margin: 0 auto -20px;
+    background: linear-gradient(180deg, #fffef9 0%, #f5f1e8 100%);
+}
+
+.layer-3 {
+    width: 160px;
+    height: 60px;
+    margin: 0 auto -15px;
+    background: linear-gradient(180deg, #fffef9 0%, #f5f1e8 100%);
+}
+
+/* 蜡烛样式 */
+.candles {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.candle {
+    width: 8px;
+    height: 35px;
+    background: var(--candle-body);
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 火焰动画 */
+.flame {
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle, var(--candle-flame) 0%, #ff6b00 50%, transparent 70%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 1.5s ease-in-out infinite;
+    box-shadow: 0 0 10px var(--candle-flame), 0 0 20px rgba(255, 149, 0, 0.5);
+}
+
+@keyframes flicker {
+    0%, 100% {
+        transform: translateX(-50%) scale(1) rotate(-2deg);
+    }
+    25% {
+        transform: translateX(-50%) scale(1.1) rotate(2deg);
+    }
+    50% {
+        transform: translateX(-50%) scale(0.95) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(-50%) scale(1.05) rotate(1deg);
+    }
+}
+
+/* 蜡烛熄灭状态 */
+.candle.blown .flame {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 烟雾效果 */
+.smoke {
+    width: 4px;
+    height: 4px;
+    background: rgba(200, 200, 200, 0.6);
+    border-radius: 50%;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: smoke-rise 0.8s ease-out forwards;
+}
+
+.candle.blown .smoke {
+    opacity: 1;
+}
+
+@keyframes smoke-rise {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-30px) scale(2);
+    }
+}
+
+/* 吹蜡烛按钮 */
+.blow-button {
+    margin-top: 3rem;
+    padding: 1rem 2.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    background: transparent;
+    border: 2px solid var(--warm-yellow);
+    color: var(--warm-yellow);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.blow-button:hover {
+    background: var(--warm-yellow);
+    color: var(--deep-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(244, 208, 63, 0.3);
+}
+
+.blow-button:active {
+    transform: translateY(0);
+}
+
+.blow-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 蛋糕淡出动画 */
+.cake.fade-out {
+    animation: cakeFadeOut 2s ease-out forwards;
+}
+
+@keyframes cakeFadeOut {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+}
+
+/* 页面变暗效果 */
+#cake-section.darken {
+    background: #1a1a1a;
+    transition: background 0.5s ease;
+}
+
+/* ===== 页面2: 祝福文字 ===== */
+#blessing-section {
+    background: var(--cream-white);
+}
+
+.blessing-container {
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.blessing-title {
+    font-family: 'Caveat', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.blessing-title.show {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.blessing-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--deep-brown);
+    opacity: 0;
+    transform: translateY(20px);
+    line-height: 1.8;
+}
+
+.blessing-text.show {
+    animation: fadeInUp 1s ease 1s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 逐字显示效果 */
+.char {
+    display: inline-block;
+    opacity: 0;
+    animation: charFadeIn 0.3s ease forwards;
+}
+
+@keyframes charFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== 页面3: 回忆相册 ===== */
+#memories-section {
+    background: var(--warm-beige);
+    padding: 4rem 2rem;
+    min-height: auto;
+}
+
+.memories-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.memory-item {
+    margin-bottom: 5rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.memory-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory-photo {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin: 0 auto 2rem;
+    background: var(--cream-white);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo-placeholder {
+    font-size: 4rem;
+    opacity: 0.3;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memory-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--deep-brown);
+    line-height: 1.8;
+    opacity: 0.7;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== 页面4: 给爸爸的一封信 ===== */
+#letter-section {
+    background: var(--cream-white);
+    padding: 4rem 2rem;
+}
+
+.letter-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.letter-title {
+    font-family: 'Caveat', cursive;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--deep-brown);
+    text-align: center;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.letter-title.show {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.letter-content {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--deep-brown);
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.letter-content.show {
+    animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.letter-content p {
+    margin-bottom: 1.5rem;
+}
+
+.letter-signature {
+    text-align: right;
+    margin-top: 2rem;
+    font-style: italic;
+    color: var(--deep-blue);
+}
+
+/* ===== 页面5: 结尾祝福 ===== */
+#ending-section {
+    background: linear-gradient(135deg, var(--warm-beige) 0%, var(--cream-white) 100%);
+}
+
+.ending-container {
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.ending-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--deep-brown);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.ending-text.show {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.ending-text-main {
+    font-family: 'Caveat', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.ending-text-main.show {
+    animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.ending-footer {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--deep-brown);
+    opacity: 0.6;
+    margin-top: 4rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.ending-footer.show {
+    animation: fadeInUp 1s ease 1s forwards;
+}
+
+/* ===== 音乐控制 ===== */
+.music-control {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+}
+
+.music-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 1);
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 768px) {
+    .greeting-text {
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .date-text {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .main-text {
+        font-size: 2.5rem;
+    }
+    
+    .layer-1 {
+        width: 200px;
+        height: 80px;
+    }
+    
+    .layer-2 {
+        width: 160px;
+        height: 60px;
+    }
+    
+    .layer-3 {
+        width: 120px;
+        height: 50px;
+    }
+    
+    .blessing-title {
+        font-size: 2.5rem;
+    }
+    
+    .blessing-text {
+        font-size: 1.2rem;
+    }
+    
+    .letter-title {
+        font-size: 2.5rem;
+    }
+    
+    .ending-text-main {
+        font-size: 2.5rem;
+    }
+    
+    .memory-photo {
+        height: 300px;
+    }
+    
+    .memory-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-text {
+        font-size: 2rem;
+    }
+    
+    .blow-button {
+        padding: 0.8rem 2rem;
+        font-size: 0.9rem;
+    }
+    
+    .candles {
+        gap: 10px;
+    }
+    
+    .candle {
+        width: 6px;
+        height: 30px;
+    }
+}
